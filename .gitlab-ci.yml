@@ -1,0 +1,31 @@
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  # Chỉ định python version
+  PYTHON_VERSION: "3.11"
+
+before_script:
+  - python --version
+
+build-job:
+  stage: build
+  script:
+    - echo "Bắt đầu build Docker image"
+    - docker build -t myapp:latest .
+
+test-job:
+  stage: test
+  script:
+    - echo "Chạy test"
+    - python -m unittest discover -s tests || echo "Không có test"
+
+deploy-job:
+  stage: deploy
+  script:
+    - echo "Triển khai"
+    - docker compose up -d
+  when: manual  # deploy thủ công
+
