@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Trang chủ{% endblock %}
+{% block content %}
+<div class="text-center">
+  <h1 class="mb-4">Xin chào {{ current_user if current_user else 'Khách' }}</h1>
+  <p>Bạn đang được phục vụ từ backend: 
+    <span class="badge bg-success">{{ backend_addr }}</span>
+  </p>
+  {% if not current_user %}
+    <a href="{{ url_for('login') }}" class="btn btn-primary">Đăng nhập</a>
+    <a href="{{ url_for('register') }}" class="btn btn-secondary">Đăng ký</a>
+  {% else %}
+    <a href="{{ url_for('logout') }}" class="btn btn-danger">Đăng xuất</a>
+  {% endif %}
+</div>
+{% endblock %}
